@@ -110,12 +110,15 @@ Requirements for the scripts: Python 3.9+, Pillow, `websocket-client` and Google
 python build.py              # validate and write dist/*-chrome-1.0.0.zip and dist/*-firefox-1.0.0.zip
 python build.py --check      # validate only
 python tests/run.py          # full test suite (add --offline to skip public sites)
+python tests/firefox.py      # end-to-end check of the Firefox zip in headless Firefox (needs selenium)
 python tools/make_icons.py   # icons from the Doruva mark
 python tools/screenshots.py  # popup screenshots into docs/
 python tools/make_assets.py  # store screenshots, promo tile and banner
 ```
 
 `tests/run.py` starts a small fixture server (based on `http.server`), launches headless Chrome, injects `src/collector.js` into each fixture page through an isolated world, runs `src/analyze.js` on the result and checks the output. It also inspects two public sites, measures collection time on a synthetic page with about 13,000 elements, and loads the unpacked extension to check the popup end to end. Recent Chrome builds ignore `--load-extension`, so the tests load the extension with the DevTools command `Extensions.loadUnpacked` over a pipe connection. Because headless Chrome has no toolbar to click, that test copy also gets `host_permissions`; the shipped manifest does not.
+
+`tests/firefox.py` installs the built Firefox zip as a temporary add-on in headless Firefox through geckodriver (again with a test-only `host_permissions` entry), then checks every panel, the Turkish UI, Copy and Export, a noindex page and an `about:` page.
 
 ## License
 
