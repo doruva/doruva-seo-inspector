@@ -1,0 +1,14 @@
+# Fixture robots.txt for the tests.
+User-agent: *
+Disallow: /private/
+Allow: /private/open-*.html$
+Disallow: /*.pdf$
+Disallow: /blocked
+
+User-agent: Googlebot
+User-agent: Googlebot-Image
+Disallow: /private/
+Allow: /private/open-*.html$
+Disallow: /google-blocked.html
+
+Sitemap: {{ORIGIN}}/sitemap.xml

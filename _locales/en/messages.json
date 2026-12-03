@@ -1,0 +1,762 @@
+{
+  "extName": {
+    "message": "Doruva SEO Inspector",
+    "description": "Extension name"
+  },
+  "extShortName": {
+    "message": "SEO Inspector",
+    "description": "Short name shown in the popup header"
+  },
+  "extDescription": {
+    "message": "Inspect meta tags, headings, schema, social tags, links, images and indexability of any page in one click.",
+    "description": "Store/manifest description, max 132 chars"
+  },
+  "extActionTitle": {
+    "message": "Inspect SEO of this page",
+    "description": "Toolbar button tooltip"
+  },
+  "action_refresh": {
+    "message": "Inspect again"
+  },
+  "action_copy": {
+    "message": "Copy report"
+  },
+  "action_export": {
+    "message": "Export JSON"
+  },
+  "action_settings": {
+    "message": "Settings"
+  },
+  "settings_language": {
+    "message": "Language"
+  },
+  "settings_language_auto": {
+    "message": "Browser default"
+  },
+  "settings_images": {
+    "message": "Show image previews"
+  },
+  "settings_images_hint": {
+    "message": "Previews load the images the page itself references. Turn off to avoid any image request from the popup."
+  },
+  "tab_overview": {
+    "message": "Overview"
+  },
+  "tab_headings": {
+    "message": "Headings"
+  },
+  "tab_schema": {
+    "message": "Schema"
+  },
+  "tab_social": {
+    "message": "Social"
+  },
+  "tab_links": {
+    "message": "Links"
+  },
+  "tab_images": {
+    "message": "Images"
+  },
+  "tab_indexability": {
+    "message": "Indexing"
+  },
+  "state_loading": {
+    "message": "Inspecting this page…"
+  },
+  "state_error_title": {
+    "message": "Something went wrong"
+  },
+  "state_error_body": {
+    "message": "The page could not be inspected: {1}"
+  },
+  "state_restricted_title": {
+    "message": "This page can’t be inspected"
+  },
+  "state_restricted_body": {
+    "message": "Browsers don’t allow extensions to read internal pages, extension stores or other extensions. Open a regular web page and try again."
+  },
+  "state_pdf_title": {
+    "message": "PDF documents aren’t supported"
+  },
+  "state_pdf_body": {
+    "message": "This tab shows a PDF in the browser’s viewer, which has no HTML to inspect."
+  },
+  "state_file_title": {
+    "message": "Local file access is off"
+  },
+  "state_file_body": {
+    "message": "To inspect files opened from your computer, enable “Allow access to file URLs” for this extension in the browser’s extension settings."
+  },
+  "state_nonhtml_title": {
+    "message": "Not an HTML page"
+  },
+  "state_nonhtml_body": {
+    "message": "This tab shows a {1} document. Open an HTML page to inspect it."
+  },
+  "verdict_indexable": {
+    "message": "Indexable"
+  },
+  "verdict_not_indexable": {
+    "message": "Not indexable"
+  },
+  "verdict_indexable_sub": {
+    "message": "Nothing on this page blocks search engines."
+  },
+  "verdict_not_indexable_sub": {
+    "message": "Search engines are unlikely to index this URL:"
+  },
+  "reason_not_http": {
+    "message": "The page is not served over HTTP(S) ({1})."
+  },
+  "reason_status": {
+    "message": "HTTP status {1}"
+  },
+  "reason_noindex_meta": {
+    "message": "noindex in meta robots"
+  },
+  "reason_noindex_googlebot": {
+    "message": "noindex in meta googlebot"
+  },
+  "reason_noindex_header": {
+    "message": "noindex in the X-Robots-Tag header ({1})"
+  },
+  "reason_robots_blocked": {
+    "message": "Blocked by robots.txt for Googlebot ({1})"
+  },
+  "reason_robots_5xx": {
+    "message": "robots.txt returns a server error, so Google treats the site as blocked"
+  },
+  "reason_canonical_other": {
+    "message": "Canonical points to another URL: {1}"
+  },
+  "note_canonical_multiple": {
+    "message": "Several different canonical tags were found; search engines may ignore all of them."
+  },
+  "note_redirected": {
+    "message": "A request to this URL is redirected to {1}"
+  },
+  "note_status_unknown": {
+    "message": "The HTTP status could not be read."
+  },
+  "note_robots_google_only": {
+    "message": "robots.txt blocks Googlebot but allows other crawlers."
+  },
+  "note_robots_star_only": {
+    "message": "robots.txt blocks other crawlers but allows Googlebot."
+  },
+  "note_nofollow": {
+    "message": "Links on this page are marked nofollow."
+  },
+  "summary_errors": {
+    "message": "Errors"
+  },
+  "summary_warnings": {
+    "message": "Warnings"
+  },
+  "summary_passed": {
+    "message": "Passed"
+  },
+  "passed_checks": {
+    "message": "Passed checks: {1}"
+  },
+  "no_findings": {
+    "message": "Nothing to report here."
+  },
+  "label_findings": {
+    "message": "Findings"
+  },
+  "label_url": {
+    "message": "URL"
+  },
+  "label_status": {
+    "message": "Status"
+  },
+  "label_language": {
+    "message": "Language"
+  },
+  "label_title": {
+    "message": "Title"
+  },
+  "label_description": {
+    "message": "Meta description"
+  },
+  "label_canonical": {
+    "message": "Canonical"
+  },
+  "label_meta_robots": {
+    "message": "Meta robots"
+  },
+  "label_viewport": {
+    "message": "Viewport"
+  },
+  "label_charset": {
+    "message": "Charset"
+  },
+  "label_words": {
+    "message": "Words"
+  },
+  "label_h1": {
+    "message": "H1 tags"
+  },
+  "label_redirects": {
+    "message": "Redirects"
+  },
+  "label_final_url": {
+    "message": "Final URL"
+  },
+  "status_source_navigation": {
+    "message": "from page load"
+  },
+  "status_source_fetch": {
+    "message": "from a fresh request"
+  },
+  "value_none": {
+    "message": "none"
+  },
+  "value_missing": {
+    "message": "Missing"
+  },
+  "value_unknown": {
+    "message": "Unknown"
+  },
+  "value_not_set": {
+    "message": "Not set"
+  },
+  "value_yes": {
+    "message": "Yes"
+  },
+  "value_no": {
+    "message": "No"
+  },
+  "robots_default": {
+    "message": "Not set (index, follow)"
+  },
+  "chars_count": {
+    "message": "{1} characters"
+  },
+  "px_count": {
+    "message": "{1} / {2} px"
+  },
+  "title_too_long": {
+    "message": "May be truncated in search results"
+  },
+  "desc_too_long": {
+    "message": "May be truncated in search results"
+  },
+  "canonical_self": {
+    "message": "Self-referencing"
+  },
+  "canonical_other": {
+    "message": "Points elsewhere"
+  },
+  "canonical_missing": {
+    "message": "Missing"
+  },
+  "canonical_multiple": {
+    "message": "Multiple"
+  },
+  "canonical_invalid": {
+    "message": "Invalid"
+  },
+  "canonical_self_long": {
+    "message": "The canonical URL is this page. Good."
+  },
+  "canonical_other_long": {
+    "message": "The canonical URL is a different page, so search engines will usually index that URL instead of this one."
+  },
+  "canonical_missing_long": {
+    "message": "No canonical tag. Search engines will choose a canonical URL themselves."
+  },
+  "canonical_multiple_long": {
+    "message": "More than one canonical URL is declared. Search engines may ignore them all."
+  },
+  "canonical_invalid_long": {
+    "message": "The canonical tag has an empty or invalid URL."
+  },
+  "issue_title_missing": {
+    "message": "The page has no title tag."
+  },
+  "issue_title_long": {
+    "message": "Title is {1} px wide and may be truncated (about 580 px fit)."
+  },
+  "issue_title_short": {
+    "message": "Title is short ({1} characters)."
+  },
+  "issue_title_ok": {
+    "message": "Title length looks good."
+  },
+  "issue_title_multiple": {
+    "message": "{1} title tags found; only one is used."
+  },
+  "issue_desc_missing": {
+    "message": "No meta description."
+  },
+  "issue_desc_long": {
+    "message": "Meta description is {1} px wide and may be truncated (about 920 px fit)."
+  },
+  "issue_desc_short": {
+    "message": "Meta description is short ({1} characters)."
+  },
+  "issue_desc_ok": {
+    "message": "Meta description length looks good."
+  },
+  "issue_desc_multiple": {
+    "message": "{1} meta descriptions found."
+  },
+  "issue_canonical_missing": {
+    "message": "No canonical tag."
+  },
+  "issue_canonical_multiple": {
+    "message": "{1} canonical tags with different URLs."
+  },
+  "issue_canonical_invalid": {
+    "message": "The canonical URL is empty or invalid."
+  },
+  "issue_canonical_other": {
+    "message": "Canonical points to another URL: {1}"
+  },
+  "issue_canonical_self": {
+    "message": "Canonical is self-referencing."
+  },
+  "issue_canonical_relative": {
+    "message": "Canonical uses a relative URL; an absolute URL is safer."
+  },
+  "issue_canonical_body": {
+    "message": "A canonical tag is outside <head> and will be ignored by Google."
+  },
+  "issue_hreflang_invalid": {
+    "message": "Invalid hreflang codes: {1}"
+  },
+  "issue_hreflang_xdefault": {
+    "message": "hreflang set has no x-default."
+  },
+  "issue_hreflang_self": {
+    "message": "hreflang set does not reference this page itself."
+  },
+  "issue_hreflang_duplicate": {
+    "message": "Duplicate hreflang codes: {1}"
+  },
+  "issue_hreflang_ok": {
+    "message": "hreflang alternates look consistent ({1})."
+  },
+  "issue_indexable": {
+    "message": "The page is indexable."
+  },
+  "issue_robots_allowed": {
+    "message": "robots.txt allows crawling this URL."
+  },
+  "issue_robots_missing": {
+    "message": "No robots.txt (crawling is allowed)."
+  },
+  "issue_status_ok": {
+    "message": "HTTP status {1}."
+  },
+  "issue_lang_missing": {
+    "message": "The <html> element has no lang attribute."
+  },
+  "issue_lang_ok": {
+    "message": "Language is declared ({1})."
+  },
+  "issue_viewport_missing": {
+    "message": "No viewport meta tag; the page may not be mobile-friendly."
+  },
+  "issue_viewport_fixed": {
+    "message": "Viewport does not use width=device-width."
+  },
+  "issue_viewport_ok": {
+    "message": "Viewport is set for mobile."
+  },
+  "issue_charset_missing": {
+    "message": "No charset declaration in the HTML."
+  },
+  "issue_charset_ok": {
+    "message": "Charset is declared."
+  },
+  "issue_thin_content": {
+    "message": "Only {1} words of text; the content may be thin."
+  },
+  "issue_word_count_ok": {
+    "message": "{1} words of text."
+  },
+  "issue_h1_missing": {
+    "message": "No H1 heading."
+  },
+  "issue_h1_multiple": {
+    "message": "{1} H1 headings; one is usually clearer."
+  },
+  "issue_h1_ok": {
+    "message": "Exactly one H1 heading."
+  },
+  "issue_heading_skips": {
+    "message": "Skipped heading levels (for example H2 to H4): {1}"
+  },
+  "issue_heading_order_ok": {
+    "message": "Heading levels are in order."
+  },
+  "issue_heading_empty": {
+    "message": "Empty headings: {1}"
+  },
+  "issue_schema_parse": {
+    "message": "JSON-LD blocks that could not be parsed: {1}"
+  },
+  "issue_schema_props": {
+    "message": "Missing required schema properties: {1}"
+  },
+  "issue_schema_recommended": {
+    "message": "Schema warnings (recommended properties or context): {1}"
+  },
+  "issue_schema_none": {
+    "message": "No structured data found."
+  },
+  "issue_schema_ok": {
+    "message": "Structured data has no errors (JSON-LD blocks: {1})."
+  },
+  "issue_og_missing": {
+    "message": "Missing Open Graph tags: {1}"
+  },
+  "issue_og_ok": {
+    "message": "Core Open Graph tags are present."
+  },
+  "issue_twitter_card_missing": {
+    "message": "No twitter:card tag; X shows a small card or none."
+  },
+  "issue_twitter_ok": {
+    "message": "X card type: {1}"
+  },
+  "issue_og_image_relative": {
+    "message": "og:image should be an absolute URL."
+  },
+  "issue_links_empty": {
+    "message": "Links without anchor text: {1}"
+  },
+  "issue_links_js": {
+    "message": "Links with javascript: URLs, which crawlers can’t follow: {1}"
+  },
+  "issue_links_no_internal": {
+    "message": "No internal links found."
+  },
+  "issue_links_ok": {
+    "message": "All {1} links have text and real URLs."
+  },
+  "issue_img_alt": {
+    "message": "Images without an alt attribute: {1}"
+  },
+  "issue_img_dims": {
+    "message": "Images without width/height attributes (layout shift risk): {1}"
+  },
+  "issue_img_alt_ok": {
+    "message": "All {1} images have an alt attribute."
+  },
+  "heading_empty": {
+    "message": "(empty heading)"
+  },
+  "heading_skip": {
+    "message": "skipped level"
+  },
+  "heading_skip_hint": {
+    "message": "Jumps from {1} to {2}"
+  },
+  "headings_outline": {
+    "message": "Outline"
+  },
+  "headings_none": {
+    "message": "No headings on this page."
+  },
+  "list_capped": {
+    "message": "Showing {1} of {2}."
+  },
+  "list_count": {
+    "message": "Results: {1}"
+  },
+  "schema_rich_results": {
+    "message": "Rich Results Test"
+  },
+  "schema_validator": {
+    "message": "Schema.org validator"
+  },
+  "schema_invalid_json": {
+    "message": "Invalid JSON"
+  },
+  "schema_errors_n": {
+    "message": "Errors: {1}"
+  },
+  "schema_warnings_n": {
+    "message": "Warnings: {1}"
+  },
+  "schema_valid": {
+    "message": "Valid"
+  },
+  "schema_parse_at": {
+    "message": "{1} (line {2}, column {3})"
+  },
+  "schema_show_source": {
+    "message": "Show source"
+  },
+  "schema_show_json": {
+    "message": "Show JSON"
+  },
+  "schema_no_type": {
+    "message": "No @type"
+  },
+  "schema_jsonld_blocks": {
+    "message": "JSON-LD blocks"
+  },
+  "schema_microdata": {
+    "message": "Microdata"
+  },
+  "schema_rdfa": {
+    "message": "RDFa"
+  },
+  "schema_types_found": {
+    "message": "Types found"
+  },
+  "schema_no_jsonld": {
+    "message": "No JSON-LD on this page."
+  },
+  "schema_other_formats": {
+    "message": "Microdata and RDFa"
+  },
+  "schema_items_n": {
+    "message": "Items: {1}"
+  },
+  "schema_missing_prop": {
+    "message": "Missing required property: {1}"
+  },
+  "schema_recommended_prop": {
+    "message": "Missing recommended property: {1}"
+  },
+  "schema_missing_type": {
+    "message": "Entity has no @type."
+  },
+  "schema_item_missing": {
+    "message": "Item {1} is missing {2}"
+  },
+  "schema_empty_block": {
+    "message": "Empty JSON-LD block."
+  },
+  "schema_parse_error": {
+    "message": "JSON parse error: {1}"
+  },
+  "schema_context": {
+    "message": "@context is missing or not schema.org."
+  },
+  "image_preview_off": {
+    "message": "Preview off"
+  },
+  "social_no_image": {
+    "message": "No image"
+  },
+  "social_image_failed": {
+    "message": "Image could not be loaded"
+  },
+  "social_preview_og": {
+    "message": "Share preview (Facebook, LinkedIn)"
+  },
+  "social_preview_x": {
+    "message": "X (Twitter) card"
+  },
+  "social_og_tags": {
+    "message": "Open Graph tags"
+  },
+  "social_twitter_tags": {
+    "message": "X (Twitter) tags"
+  },
+  "links_filter_placeholder": {
+    "message": "Filter by text or URL"
+  },
+  "links_kind_all": {
+    "message": "All links"
+  },
+  "links_kind_internal": {
+    "message": "Internal"
+  },
+  "links_kind_external": {
+    "message": "External"
+  },
+  "links_kind_nofollow": {
+    "message": "nofollow / sponsored / ugc"
+  },
+  "links_kind_problems": {
+    "message": "Problems"
+  },
+  "links_no_text": {
+    "message": "(no anchor text)"
+  },
+  "links_text_from_alt": {
+    "message": "image alt"
+  },
+  "links_text_from_aria": {
+    "message": "aria-label"
+  },
+  "links_text_from_title": {
+    "message": "title"
+  },
+  "links_text_from_none": {
+    "message": "none"
+  },
+  "links_type_internal": {
+    "message": "internal"
+  },
+  "links_type_external": {
+    "message": "external"
+  },
+  "links_type_fragment": {
+    "message": "anchor"
+  },
+  "links_type_js": {
+    "message": "javascript"
+  },
+  "links_type_other": {
+    "message": "other"
+  },
+  "links_total": {
+    "message": "Total"
+  },
+  "links_internal": {
+    "message": "Internal"
+  },
+  "links_external": {
+    "message": "External"
+  },
+  "links_nofollow": {
+    "message": "nofollow"
+  },
+  "links_sponsored": {
+    "message": "sponsored"
+  },
+  "links_ugc": {
+    "message": "ugc"
+  },
+  "links_empty": {
+    "message": "No text"
+  },
+  "links_js": {
+    "message": "javascript:"
+  },
+  "links_collect_capped": {
+    "message": "The first {1} of {2} links were collected."
+  },
+  "images_filter_all": {
+    "message": "All images"
+  },
+  "images_filter_missing_alt": {
+    "message": "Missing alt"
+  },
+  "images_filter_empty_alt": {
+    "message": "Empty alt (decorative)"
+  },
+  "images_filter_missing_dims": {
+    "message": "Missing width/height"
+  },
+  "images_filter_lazy": {
+    "message": "Lazy-loaded"
+  },
+  "images_intrinsic": {
+    "message": "{1}×{2} intrinsic"
+  },
+  "images_attr_size": {
+    "message": "attr {1}×{2}"
+  },
+  "images_no_dims": {
+    "message": "no width/height"
+  },
+  "images_alt_missing": {
+    "message": "alt attribute missing"
+  },
+  "images_alt_empty": {
+    "message": "Empty alt (decorative)"
+  },
+  "images_lazy": {
+    "message": "lazy"
+  },
+  "images_total": {
+    "message": "Images"
+  },
+  "images_missing_alt": {
+    "message": "No alt"
+  },
+  "images_empty_alt": {
+    "message": "Empty alt"
+  },
+  "images_missing_dims": {
+    "message": "No size"
+  },
+  "images_lazy_count": {
+    "message": "{1} of {2} images use lazy loading."
+  },
+  "images_collect_capped": {
+    "message": "The first {1} of {2} images were collected."
+  },
+  "robots_title": {
+    "message": "robots.txt"
+  },
+  "robots_state_ok": {
+    "message": "Found (HTTP {1})"
+  },
+  "robots_state_missing": {
+    "message": "Not found (HTTP {1}), crawling allowed"
+  },
+  "robots_state_5xx": {
+    "message": "Server error (HTTP {1})"
+  },
+  "robots_state_error": {
+    "message": "Could not be fetched"
+  },
+  "robots_state_skipped": {
+    "message": "Not checked for this page"
+  },
+  "robots_agent_all": {
+    "message": "All crawlers (*)"
+  },
+  "robots_allowed": {
+    "message": "Allowed"
+  },
+  "robots_blocked": {
+    "message": "Blocked"
+  },
+  "robots_group_used": {
+    "message": "Group used: User-agent: {1}"
+  },
+  "robots_no_group": {
+    "message": "No matching group, nothing is blocked"
+  },
+  "robots_line": {
+    "message": "line {1}"
+  },
+  "robots_no_rule": {
+    "message": "No rule matches this path."
+  },
+  "robots_path_tested": {
+    "message": "Path tested"
+  },
+  "robots_sitemaps": {
+    "message": "Sitemaps ({1})"
+  },
+  "robots_show": {
+    "message": "Show robots.txt"
+  },
+  "header_unavailable": {
+    "message": "Could not be read ({1})"
+  },
+  "directives_title": {
+    "message": "Robots directives"
+  },
+  "hreflang_title": {
+    "message": "hreflang ({1})"
+  },
+  "hreflang_none": {
+    "message": "No hreflang alternates."
+  },
+  "network_note": {
+    "message": "robots.txt and the response headers are read with same-origin requests from the page itself. Nothing is sent anywhere else."
+  },
+  "toast_copied": {
+    "message": "Report copied"
+  },
+  "toast_copy_failed": {
+    "message": "Copy failed"
+  },
+  "toast_exported": {
+    "message": "JSON exported"
+  }
+}

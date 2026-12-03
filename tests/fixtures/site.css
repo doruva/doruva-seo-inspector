@@ -1,0 +1,9 @@
+/* Shared look for the small fixture pages, so screenshots show a styled site. */
+body { margin: 0; font: 17px/1.65 Georgia, "Times New Roman", serif; color: #2a1d14; background: #fbf6ef; }
+body::before { content: "Kestrel Roasters"; display: block; padding: 22px 48px; font: 600 18px system-ui, sans-serif; background: #fff; border-bottom: 1px solid #eadfce; }
+h1, h2, h3, h4, h5, h6, p, div, ol, ul { max-width: 760px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+h1 { font-size: 40px; line-height: 1.15; margin-top: 48px; }
+h2 { font-size: 26px; }
+a { color: #b4572a; }
+img { max-width: 320px; height: auto; border-radius: 8px; display: block; margin: 12px auto; }
+p:has(a) { margin-top: 18px; }

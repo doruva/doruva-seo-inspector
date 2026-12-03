@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethiopia Yirgacheffe, 250 g whole bean coffee | Kestrel Roasters</title>
+  <meta name="description" content="Floral, citrus-bright Ethiopian coffee roasted to order. Notes of jasmine, bergamot and honey. Ships within 24 hours of roasting.">
+  <link rel="canonical" href="{{ORIGIN}}/bad-schema.html">
+  <!-- 1: invalid JSON (trailing comma) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Ethiopia Yirgacheffe",
+  }
+  </script>
+  <!-- 2: Product without offers, Article without author -->
+  <script type="application/ld+json">
+  [
+    { "@context": "https://schema.org", "@type": "Product", "name": "Ethiopia Yirgacheffe", "image": "{{ORIGIN}}/img/beans.png" },
+    { "@context": "https://schema.org", "@type": "Article", "headline": "Meet the producers" }
+  ]
+  </script>
+  <!-- 3: @graph with FAQPage missing mainEntity, LocalBusiness missing address, Product with offers but no price -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "FAQPage" },
+      { "@type": "CafeOrCoffeeShop", "name": "Kestrel Café" },
+      { "@type": "Product", "name": "Gift card", "offers": { "@type": "Offer", "priceCurrency": "EUR" } },
+      { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "name": "Home", "item": "{{ORIGIN}}/" }, { "@type": "ListItem", "position": 2, "name": "Shop" } ] }
+    ]
+  }
+  </script>
+  <!-- 4: wrong context -->
+  <script type="application/ld+json">
+  { "@context": "https://example.com/vocab", "@type": "Organization", "name": "Kestrel Roasters", "url": "{{ORIGIN}}/" }
+  </script>
+  <!-- 5: empty block -->
+  <script type="application/ld+json">   </script>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <h1>Ethiopia Yirgacheffe</h1>
+  <div itemscope itemtype="https://schema.org/Product">
+    <span itemprop="name">Ethiopia Yirgacheffe</span>
+    <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <span itemprop="price" content="14.00">€14</span>
+      <meta itemprop="priceCurrency" content="EUR">
+    </div>
+  </div>
+  <div vocab="https://schema.org/" typeof="Review">
+    <span property="name">Bright and floral</span>
+    <span property="reviewBody">Lovely as a pour-over.</span>
+  </div>
+  <p>Floral and citrus-bright.</p>
+</body>
+</html>

@@ -1,0 +1,758 @@
+{
+  "extName": {
+    "message": "Doruva SEO Inspector"
+  },
+  "extShortName": {
+    "message": "SEO Denetçisi"
+  },
+  "extDescription": {
+    "message": "Her sayfanın meta etiketleri, başlıkları, şeması, sosyal etiketleri, bağlantıları, görselleri ve dizinlenebilirliği tek tıkla."
+  },
+  "extActionTitle": {
+    "message": "Bu sayfanın SEO'sunu incele"
+  },
+  "action_refresh": {
+    "message": "Yeniden incele"
+  },
+  "action_copy": {
+    "message": "Raporu kopyala"
+  },
+  "action_export": {
+    "message": "JSON olarak dışa aktar"
+  },
+  "action_settings": {
+    "message": "Ayarlar"
+  },
+  "settings_language": {
+    "message": "Dil"
+  },
+  "settings_language_auto": {
+    "message": "Tarayıcı varsayılanı"
+  },
+  "settings_images": {
+    "message": "Görsel önizlemelerini göster"
+  },
+  "settings_images_hint": {
+    "message": "Önizlemeler, sayfanın kendisinin kullandığı görselleri yükler. Açılır pencerenin hiçbir görsel isteği yapmaması için kapatın."
+  },
+  "tab_overview": {
+    "message": "Genel"
+  },
+  "tab_headings": {
+    "message": "Başlıklar"
+  },
+  "tab_schema": {
+    "message": "Şema"
+  },
+  "tab_social": {
+    "message": "Sosyal"
+  },
+  "tab_links": {
+    "message": "Linkler"
+  },
+  "tab_images": {
+    "message": "Görseller"
+  },
+  "tab_indexability": {
+    "message": "Dizinleme"
+  },
+  "state_loading": {
+    "message": "Sayfa inceleniyor…"
+  },
+  "state_error_title": {
+    "message": "Bir şeyler ters gitti"
+  },
+  "state_error_body": {
+    "message": "Sayfa incelenemedi: {1}"
+  },
+  "state_restricted_title": {
+    "message": "Bu sayfa incelenemez"
+  },
+  "state_restricted_body": {
+    "message": "Tarayıcılar, eklentilerin dahili sayfaları, eklenti mağazalarını ve diğer eklentileri okumasına izin vermez. Normal bir web sayfası açıp tekrar deneyin."
+  },
+  "state_pdf_title": {
+    "message": "PDF belgeleri desteklenmiyor"
+  },
+  "state_pdf_body": {
+    "message": "Bu sekme, PDF’yi tarayıcının görüntüleyicisinde gösteriyor; incelenecek HTML yok."
+  },
+  "state_file_title": {
+    "message": "Yerel dosya erişimi kapalı"
+  },
+  "state_file_body": {
+    "message": "Bilgisayarınızdan açılan dosyaları incelemek için tarayıcının eklenti ayarlarında bu eklentiye “Dosya URL’lerine erişime izin ver” seçeneğini açın."
+  },
+  "state_nonhtml_title": {
+    "message": "HTML sayfası değil"
+  },
+  "state_nonhtml_body": {
+    "message": "Bu sekme {1} türünde bir belge gösteriyor. İncelemek için bir HTML sayfası açın."
+  },
+  "verdict_indexable": {
+    "message": "Dizinlenebilir"
+  },
+  "verdict_not_indexable": {
+    "message": "Dizinlenemez"
+  },
+  "verdict_indexable_sub": {
+    "message": "Bu sayfada arama motorlarını engelleyen bir şey yok."
+  },
+  "verdict_not_indexable_sub": {
+    "message": "Arama motorları bu URL’yi büyük olasılıkla dizine eklemez:"
+  },
+  "reason_not_http": {
+    "message": "Sayfa HTTP(S) üzerinden sunulmuyor ({1})."
+  },
+  "reason_status": {
+    "message": "HTTP durum kodu {1}"
+  },
+  "reason_noindex_meta": {
+    "message": "meta robots içinde noindex"
+  },
+  "reason_noindex_googlebot": {
+    "message": "meta googlebot içinde noindex"
+  },
+  "reason_noindex_header": {
+    "message": "X-Robots-Tag başlığında noindex ({1})"
+  },
+  "reason_robots_blocked": {
+    "message": "robots.txt Googlebot’u engelliyor ({1})"
+  },
+  "reason_robots_5xx": {
+    "message": "robots.txt sunucu hatası döndürüyor; Google siteyi engellenmiş sayar"
+  },
+  "reason_canonical_other": {
+    "message": "Kanonik başka bir URL’yi gösteriyor: {1}"
+  },
+  "note_canonical_multiple": {
+    "message": "Birden fazla farklı kanonik etiketi bulundu; arama motorları hepsini yok sayabilir."
+  },
+  "note_redirected": {
+    "message": "Bu URL’ye yapılan istek {1} adresine yönlendiriliyor"
+  },
+  "note_status_unknown": {
+    "message": "HTTP durum kodu okunamadı."
+  },
+  "note_robots_google_only": {
+    "message": "robots.txt Googlebot’u engelliyor, diğer tarayıcılara izin veriyor."
+  },
+  "note_robots_star_only": {
+    "message": "robots.txt diğer tarayıcıları engelliyor, Googlebot’a izin veriyor."
+  },
+  "note_nofollow": {
+    "message": "Bu sayfadaki bağlantılar nofollow olarak işaretli."
+  },
+  "summary_errors": {
+    "message": "Hata"
+  },
+  "summary_warnings": {
+    "message": "Uyarı"
+  },
+  "summary_passed": {
+    "message": "Başarılı"
+  },
+  "passed_checks": {
+    "message": "{1} başarılı kontrol"
+  },
+  "no_findings": {
+    "message": "Burada bildirilecek bir şey yok."
+  },
+  "label_findings": {
+    "message": "Bulgular"
+  },
+  "label_url": {
+    "message": "URL"
+  },
+  "label_status": {
+    "message": "Durum"
+  },
+  "label_language": {
+    "message": "Dil"
+  },
+  "label_title": {
+    "message": "Sayfa başlığı"
+  },
+  "label_description": {
+    "message": "Meta açıklama"
+  },
+  "label_canonical": {
+    "message": "Kanonik"
+  },
+  "label_meta_robots": {
+    "message": "Meta robots"
+  },
+  "label_viewport": {
+    "message": "Viewport"
+  },
+  "label_charset": {
+    "message": "Karakter seti"
+  },
+  "label_words": {
+    "message": "Kelime"
+  },
+  "label_h1": {
+    "message": "H1 etiketi"
+  },
+  "label_redirects": {
+    "message": "Yönlendirme"
+  },
+  "label_final_url": {
+    "message": "Son URL"
+  },
+  "status_source_navigation": {
+    "message": "sayfa yüklemesinden"
+  },
+  "status_source_fetch": {
+    "message": "yeni bir istekten"
+  },
+  "value_none": {
+    "message": "yok"
+  },
+  "value_missing": {
+    "message": "Eksik"
+  },
+  "value_unknown": {
+    "message": "Bilinmiyor"
+  },
+  "value_not_set": {
+    "message": "Tanımlı değil"
+  },
+  "value_yes": {
+    "message": "Var"
+  },
+  "value_no": {
+    "message": "Yok"
+  },
+  "robots_default": {
+    "message": "Tanımlı değil (index, follow)"
+  },
+  "chars_count": {
+    "message": "{1} karakter"
+  },
+  "px_count": {
+    "message": "{1} / {2} px"
+  },
+  "title_too_long": {
+    "message": "Arama sonuçlarında kesilebilir"
+  },
+  "desc_too_long": {
+    "message": "Arama sonuçlarında kesilebilir"
+  },
+  "canonical_self": {
+    "message": "Kendisini gösteriyor"
+  },
+  "canonical_other": {
+    "message": "Başka URL’yi gösteriyor"
+  },
+  "canonical_missing": {
+    "message": "Eksik"
+  },
+  "canonical_multiple": {
+    "message": "Birden fazla"
+  },
+  "canonical_invalid": {
+    "message": "Geçersiz"
+  },
+  "canonical_self_long": {
+    "message": "Kanonik URL bu sayfanın kendisi. Sorun yok."
+  },
+  "canonical_other_long": {
+    "message": "Kanonik URL farklı bir sayfa; arama motorları genellikle bu sayfa yerine o URL’yi dizine ekler."
+  },
+  "canonical_missing_long": {
+    "message": "Kanonik etiketi yok. Arama motorları kanonik URL’yi kendisi seçer."
+  },
+  "canonical_multiple_long": {
+    "message": "Birden fazla kanonik URL tanımlanmış. Arama motorları hepsini yok sayabilir."
+  },
+  "canonical_invalid_long": {
+    "message": "Kanonik etiketinin URL’si boş ya da geçersiz."
+  },
+  "issue_title_missing": {
+    "message": "Sayfada title etiketi yok."
+  },
+  "issue_title_long": {
+    "message": "Başlık {1} px genişliğinde ve kesilebilir (yaklaşık 580 px sığar)."
+  },
+  "issue_title_short": {
+    "message": "Başlık kısa ({1} karakter)."
+  },
+  "issue_title_ok": {
+    "message": "Başlık uzunluğu uygun."
+  },
+  "issue_title_multiple": {
+    "message": "{1} title etiketi bulundu; yalnızca biri kullanılır."
+  },
+  "issue_desc_missing": {
+    "message": "Meta açıklama yok."
+  },
+  "issue_desc_long": {
+    "message": "Meta açıklama {1} px genişliğinde ve kesilebilir (yaklaşık 920 px sığar)."
+  },
+  "issue_desc_short": {
+    "message": "Meta açıklama kısa ({1} karakter)."
+  },
+  "issue_desc_ok": {
+    "message": "Meta açıklama uzunluğu uygun."
+  },
+  "issue_desc_multiple": {
+    "message": "{1} meta açıklama bulundu."
+  },
+  "issue_canonical_missing": {
+    "message": "Kanonik etiketi yok."
+  },
+  "issue_canonical_multiple": {
+    "message": "Farklı URL’lere sahip {1} kanonik etiketi."
+  },
+  "issue_canonical_invalid": {
+    "message": "Kanonik URL boş ya da geçersiz."
+  },
+  "issue_canonical_other": {
+    "message": "Kanonik başka bir URL’yi gösteriyor: {1}"
+  },
+  "issue_canonical_self": {
+    "message": "Kanonik, sayfanın kendisini gösteriyor."
+  },
+  "issue_canonical_relative": {
+    "message": "Kanonik göreli URL kullanıyor; mutlak URL daha güvenlidir."
+  },
+  "issue_canonical_body": {
+    "message": "Bir kanonik etiketi <head> dışında; Google bunu yok sayar."
+  },
+  "issue_hreflang_invalid": {
+    "message": "Geçersiz hreflang kodları: {1}"
+  },
+  "issue_hreflang_xdefault": {
+    "message": "hreflang kümesinde x-default yok."
+  },
+  "issue_hreflang_self": {
+    "message": "hreflang kümesi sayfanın kendisini içermiyor."
+  },
+  "issue_hreflang_duplicate": {
+    "message": "Tekrarlanan hreflang kodları: {1}"
+  },
+  "issue_hreflang_ok": {
+    "message": "{1} hreflang alternatifi tutarlı görünüyor."
+  },
+  "issue_indexable": {
+    "message": "Sayfa dizinlenebilir."
+  },
+  "issue_robots_allowed": {
+    "message": "robots.txt bu URL’nin taranmasına izin veriyor."
+  },
+  "issue_robots_missing": {
+    "message": "robots.txt yok (taramaya izin verilir)."
+  },
+  "issue_status_ok": {
+    "message": "HTTP durum kodu {1}."
+  },
+  "issue_lang_missing": {
+    "message": "<html> öğesinde lang özniteliği yok."
+  },
+  "issue_lang_ok": {
+    "message": "Dil belirtilmiş ({1})."
+  },
+  "issue_viewport_missing": {
+    "message": "Viewport meta etiketi yok; sayfa mobil uyumlu olmayabilir."
+  },
+  "issue_viewport_fixed": {
+    "message": "Viewport width=device-width kullanmıyor."
+  },
+  "issue_viewport_ok": {
+    "message": "Viewport mobil için ayarlı."
+  },
+  "issue_charset_missing": {
+    "message": "HTML’de karakter seti bildirimi yok."
+  },
+  "issue_charset_ok": {
+    "message": "Karakter seti belirtilmiş."
+  },
+  "issue_thin_content": {
+    "message": "Yalnızca {1} kelime metin var; içerik zayıf olabilir."
+  },
+  "issue_word_count_ok": {
+    "message": "{1} kelime metin."
+  },
+  "issue_h1_missing": {
+    "message": "H1 başlığı yok."
+  },
+  "issue_h1_multiple": {
+    "message": "{1} H1 başlığı var; genellikle bir tane daha nettir."
+  },
+  "issue_h1_ok": {
+    "message": "Tam olarak bir H1 başlığı var."
+  },
+  "issue_heading_skips": {
+    "message": "{1} yerde başlık seviyesi atlanmış (örneğin H2’den H4’e)."
+  },
+  "issue_heading_order_ok": {
+    "message": "Başlık seviyeleri sıralı."
+  },
+  "issue_heading_empty": {
+    "message": "{1} boş başlık."
+  },
+  "issue_schema_parse": {
+    "message": "{1} JSON-LD bloğu ayrıştırılamadı."
+  },
+  "issue_schema_props": {
+    "message": "{1} zorunlu şema özelliği eksik."
+  },
+  "issue_schema_recommended": {
+    "message": "{1} şema uyarısı (önerilen özellikler ya da bağlam)."
+  },
+  "issue_schema_none": {
+    "message": "Yapılandırılmış veri bulunamadı."
+  },
+  "issue_schema_ok": {
+    "message": "Yapılandırılmış veride hata yok ({1} JSON-LD bloğu)."
+  },
+  "issue_og_missing": {
+    "message": "Eksik Open Graph etiketleri: {1}"
+  },
+  "issue_og_ok": {
+    "message": "Temel Open Graph etiketleri mevcut."
+  },
+  "issue_twitter_card_missing": {
+    "message": "twitter:card etiketi yok; X küçük bir kart gösterir ya da hiç göstermez."
+  },
+  "issue_twitter_ok": {
+    "message": "X kart türü: {1}"
+  },
+  "issue_og_image_relative": {
+    "message": "og:image mutlak bir URL olmalı."
+  },
+  "issue_links_empty": {
+    "message": "{1} bağlantının bağlantı metni yok."
+  },
+  "issue_links_js": {
+    "message": "{1} bağlantı javascript: URL’si kullanıyor; tarayıcılar bunları izleyemez."
+  },
+  "issue_links_no_internal": {
+    "message": "İç bağlantı bulunamadı."
+  },
+  "issue_links_ok": {
+    "message": "{1} bağlantının tümünde metin ve gerçek URL var."
+  },
+  "issue_img_alt": {
+    "message": "{1} görselde alt özniteliği yok."
+  },
+  "issue_img_dims": {
+    "message": "{1} görselde width/height öznitelikleri yok (düzen kayması riski)."
+  },
+  "issue_img_alt_ok": {
+    "message": "{1} görselin tümünde alt özniteliği var."
+  },
+  "heading_empty": {
+    "message": "(boş başlık)"
+  },
+  "heading_skip": {
+    "message": "seviye atlandı"
+  },
+  "heading_skip_hint": {
+    "message": "{1}’den {2}’ye atlıyor"
+  },
+  "headings_outline": {
+    "message": "Ana hat"
+  },
+  "headings_none": {
+    "message": "Bu sayfada başlık yok."
+  },
+  "list_capped": {
+    "message": "{2} öğeden {1} tanesi gösteriliyor."
+  },
+  "list_count": {
+    "message": "Sonuç: {1}"
+  },
+  "schema_rich_results": {
+    "message": "Zengin Sonuç Testi"
+  },
+  "schema_validator": {
+    "message": "Schema.org doğrulayıcı"
+  },
+  "schema_invalid_json": {
+    "message": "Geçersiz JSON"
+  },
+  "schema_errors_n": {
+    "message": "Hata: {1}"
+  },
+  "schema_warnings_n": {
+    "message": "Uyarı: {1}"
+  },
+  "schema_valid": {
+    "message": "Geçerli"
+  },
+  "schema_parse_at": {
+    "message": "{1} (satır {2}, sütun {3})"
+  },
+  "schema_show_source": {
+    "message": "Kaynağı göster"
+  },
+  "schema_show_json": {
+    "message": "JSON’u göster"
+  },
+  "schema_no_type": {
+    "message": "@type yok"
+  },
+  "schema_jsonld_blocks": {
+    "message": "JSON-LD bloğu"
+  },
+  "schema_microdata": {
+    "message": "Microdata"
+  },
+  "schema_rdfa": {
+    "message": "RDFa"
+  },
+  "schema_types_found": {
+    "message": "Bulunan türler"
+  },
+  "schema_no_jsonld": {
+    "message": "Bu sayfada JSON-LD yok."
+  },
+  "schema_other_formats": {
+    "message": "Microdata ve RDFa"
+  },
+  "schema_items_n": {
+    "message": "Öğe: {1}"
+  },
+  "schema_missing_prop": {
+    "message": "Eksik zorunlu özellik: {1}"
+  },
+  "schema_recommended_prop": {
+    "message": "Eksik önerilen özellik: {1}"
+  },
+  "schema_missing_type": {
+    "message": "Varlığın @type değeri yok."
+  },
+  "schema_item_missing": {
+    "message": "{1}. öğede {2} eksik"
+  },
+  "schema_empty_block": {
+    "message": "Boş JSON-LD bloğu."
+  },
+  "schema_parse_error": {
+    "message": "JSON ayrıştırma hatası: {1}"
+  },
+  "schema_context": {
+    "message": "@context eksik ya da schema.org değil."
+  },
+  "image_preview_off": {
+    "message": "Önizleme kapalı"
+  },
+  "social_no_image": {
+    "message": "Görsel yok"
+  },
+  "social_image_failed": {
+    "message": "Görsel yüklenemedi"
+  },
+  "social_preview_og": {
+    "message": "Paylaşım önizlemesi (Facebook, LinkedIn)"
+  },
+  "social_preview_x": {
+    "message": "X (Twitter) kartı"
+  },
+  "social_og_tags": {
+    "message": "Open Graph etiketleri"
+  },
+  "social_twitter_tags": {
+    "message": "X (Twitter) etiketleri"
+  },
+  "links_filter_placeholder": {
+    "message": "Metne ya da URL’ye göre süz"
+  },
+  "links_kind_all": {
+    "message": "Tüm bağlantılar"
+  },
+  "links_kind_internal": {
+    "message": "İç"
+  },
+  "links_kind_external": {
+    "message": "Dış"
+  },
+  "links_kind_nofollow": {
+    "message": "nofollow / sponsored / ugc"
+  },
+  "links_kind_problems": {
+    "message": "Sorunlu"
+  },
+  "links_no_text": {
+    "message": "(bağlantı metni yok)"
+  },
+  "links_text_from_alt": {
+    "message": "görsel alt"
+  },
+  "links_text_from_aria": {
+    "message": "aria-label"
+  },
+  "links_text_from_title": {
+    "message": "title"
+  },
+  "links_text_from_none": {
+    "message": "yok"
+  },
+  "links_type_internal": {
+    "message": "iç"
+  },
+  "links_type_external": {
+    "message": "dış"
+  },
+  "links_type_fragment": {
+    "message": "çapa"
+  },
+  "links_type_js": {
+    "message": "javascript"
+  },
+  "links_type_other": {
+    "message": "diğer"
+  },
+  "links_total": {
+    "message": "Toplam"
+  },
+  "links_internal": {
+    "message": "İç"
+  },
+  "links_external": {
+    "message": "Dış"
+  },
+  "links_nofollow": {
+    "message": "nofollow"
+  },
+  "links_sponsored": {
+    "message": "sponsored"
+  },
+  "links_ugc": {
+    "message": "ugc"
+  },
+  "links_empty": {
+    "message": "Metinsiz"
+  },
+  "links_js": {
+    "message": "javascript:"
+  },
+  "links_collect_capped": {
+    "message": "{2} bağlantının ilk {1} tanesi toplandı."
+  },
+  "images_filter_all": {
+    "message": "Tüm görseller"
+  },
+  "images_filter_missing_alt": {
+    "message": "alt eksik"
+  },
+  "images_filter_empty_alt": {
+    "message": "Boş alt (dekoratif)"
+  },
+  "images_filter_missing_dims": {
+    "message": "width/height eksik"
+  },
+  "images_filter_lazy": {
+    "message": "Geç yüklenen (lazy)"
+  },
+  "images_intrinsic": {
+    "message": "{1}×{2} gerçek boyut"
+  },
+  "images_attr_size": {
+    "message": "öznitelik {1}×{2}"
+  },
+  "images_no_dims": {
+    "message": "width/height yok"
+  },
+  "images_alt_missing": {
+    "message": "alt özniteliği eksik"
+  },
+  "images_alt_empty": {
+    "message": "Boş alt (dekoratif)"
+  },
+  "images_lazy": {
+    "message": "lazy"
+  },
+  "images_total": {
+    "message": "Görsel"
+  },
+  "images_missing_alt": {
+    "message": "alt yok"
+  },
+  "images_empty_alt": {
+    "message": "Boş alt"
+  },
+  "images_missing_dims": {
+    "message": "Boyutsuz"
+  },
+  "images_lazy_count": {
+    "message": "{2} görselden {1} tanesi geç yükleniyor (lazy)."
+  },
+  "images_collect_capped": {
+    "message": "{2} görselin ilk {1} tanesi toplandı."
+  },
+  "robots_title": {
+    "message": "robots.txt"
+  },
+  "robots_state_ok": {
+    "message": "Bulundu (HTTP {1})"
+  },
+  "robots_state_missing": {
+    "message": "Bulunamadı (HTTP {1}), taramaya izin verilir"
+  },
+  "robots_state_5xx": {
+    "message": "Sunucu hatası (HTTP {1})"
+  },
+  "robots_state_error": {
+    "message": "Alınamadı"
+  },
+  "robots_state_skipped": {
+    "message": "Bu sayfa için kontrol edilmedi"
+  },
+  "robots_agent_all": {
+    "message": "Tüm tarayıcılar (*)"
+  },
+  "robots_allowed": {
+    "message": "İzinli"
+  },
+  "robots_blocked": {
+    "message": "Engelli"
+  },
+  "robots_group_used": {
+    "message": "Kullanılan grup: User-agent: {1}"
+  },
+  "robots_no_group": {
+    "message": "Eşleşen grup yok, hiçbir şey engellenmiyor"
+  },
+  "robots_line": {
+    "message": "satır {1}"
+  },
+  "robots_no_rule": {
+    "message": "Bu yolla eşleşen kural yok."
+  },
+  "robots_path_tested": {
+    "message": "Test edilen yol"
+  },
+  "robots_sitemaps": {
+    "message": "Site haritaları ({1})"
+  },
+  "robots_show": {
+    "message": "robots.txt’yi göster"
+  },
+  "header_unavailable": {
+    "message": "Okunamadı ({1})"
+  },
+  "directives_title": {
+    "message": "Robots yönergeleri"
+  },
+  "hreflang_title": {
+    "message": "hreflang ({1})"
+  },
+  "hreflang_none": {
+    "message": "hreflang alternatifi yok."
+  },
+  "network_note": {
+    "message": "robots.txt ve yanıt başlıkları, sayfanın kendisinden aynı kaynaklı isteklerle okunur. Başka hiçbir yere veri gönderilmez."
+  },
+  "toast_copied": {
+    "message": "Rapor kopyalandı"
+  },
+  "toast_copy_failed": {
+    "message": "Kopyalanamadı"
+  },
+  "toast_exported": {
+    "message": "JSON dışa aktarıldı"
+  }
+}
