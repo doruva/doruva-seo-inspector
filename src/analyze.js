@@ -7,7 +7,7 @@
  * with substitutions; the UI layer translates them.
  */
 
-import { checkRobots } from './robots.js';
+import { checkRobots, checkAiCrawlers } from './robots.js';
 
 export const TITLE_MAX_PX = 580;
 export const DESC_MAX_PX = 920;
@@ -275,6 +275,67 @@ export function analyzeSchema(schema) {
   };
 }
 
+// ------------------------------------------------------- AI visibility ---
+
+const ENTITY_TYPES = ['Organization', 'Corporation', 'LocalBusiness', 'OnlineStore', 'NGO', 'EducationalOrganization', 'NewsMediaOrganization', 'Person', 'ProfessionalService', 'Store'];
+
+export function analyzeLlms(f) {
+  const out = { state: 'unknown', title: null, links: 0, sections: 0, url: f && f.url, problem: null };
+  if (!f || f.status == null) {
+    out.state = f && f.error ? 'error' : 'skipped';
+    return out;
+  }
+  const text = String(f.text || '').replace(/^\uFEFF/, '');
+  if (f.status < 200 || f.status >= 300 || !text.trim()) {
+    out.state = 'missing';
+    return out;
+  }
+  if (text.trim().charAt(0) === '<') {
+    out.state = 'missing';
+    out.problem = 'html';
+    return out;
+  }
+  out.state = 'ok';
+  const m = text.match(/^#\s+(.+)$/m);
+  out.title = m ? m[1].trim().slice(0, 200) : null;
+  out.links = (text.match(/^\s*[-*]\s*\[[^\]]+\]\(https?:\/\/[^)\s]+\)/gm) || []).length;
+  out.sections = (text.match(/^##\s+.+$/gm) || []).length;
+  if (!out.title || text.trim().charAt(0) !== '#') out.problem = 'title';
+  return out;
+}
+
+function analyzeAi(r, schema, directives) {
+  const crawlers = checkAiCrawlers(r.robotsTxt, r.path || '/');
+  const llms = analyzeLlms(r.llmsTxt);
+  let sameAs = 0;
+  let entity = false;
+  for (const b of schema.blocks) {
+    if (b.data == null) continue;
+    for (const n of schemaNodes(b.data)) {
+      if (!typeNames(n).some((t) => ENTITY_TYPES.includes(t))) continue;
+      entity = true;
+      const links = asArray(n.sameAs).filter((s) => typeof s === 'string' && /^https?:/i.test(s));
+      sameAs = Math.max(sameAs, links.length);
+    }
+  }
+  const snippetsBlocked = directives.some((d) => d === 'nosnippet' || d === 'none' || d === 'noindex' || /^max-snippet\s*:\s*0$/.test(d));
+  const findings = [];
+  const add = (level, key, subs) => findings.push({ level, key, subs: subs || [] });
+  if (crawlers.state === 'ok' || crawlers.state === 'missing') {
+    if (crawlers.blockedAnswer.length) add('error', 'ai_search_blocked', [crawlers.blockedAnswer.join(', ')]);
+    else if (crawlers.blockedTraining.length) add('pass', 'ai_training_only_blocked');
+    else add('pass', 'ai_all_allowed');
+  }
+  if (snippetsBlocked) add('error', 'ai_snippets_blocked');
+  if (llms.state === 'ok' && !llms.problem) add('pass', 'ai_llms_ok', [String(llms.links)]);
+  else if (llms.state === 'ok') add('warning', 'ai_llms_format');
+  else if (llms.state === 'missing') add('warning', 'ai_llms_missing');
+  if (sameAs >= 2) add('pass', 'ai_entity_ok', [String(sameAs)]);
+  else if (entity) add('warning', 'ai_entity_few');
+  else add('warning', 'ai_entity_missing');
+  return { crawlers, llms, entity, sameAs, snippetsBlocked, findings };
+}
+
 // ---------------------------------------------------------------- main ---
 
 /**
@@ -497,8 +558,11 @@ export function analyze(r, measure) {
   const total = summary.errors + summary.warnings + summary.passed;
   summary.score = total ? Math.max(0, Math.round(((summary.passed + summary.warnings * 0.5) / total) * 100)) : 0;
 
+  const ai = analyzeAi(r, schema, googleDirectives);
+
   return {
     pageUrl,
+    ai,
     title: titleInfo,
     description: descInfo,
     canonical,

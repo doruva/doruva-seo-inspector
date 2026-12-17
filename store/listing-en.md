@@ -49,12 +49,13 @@ IMAGES
 INDEXING
 • meta robots, meta googlebot and the X-Robots-Tag header
 • robots.txt matched against the current URL for all crawlers and Googlebot, with correct longest-match rules and * and $ wildcards
+• AI visibility: AI search and AI training crawler access, llms.txt and entity profiles (sameAs)
 • hreflang alternates and canonical analysis
 
 Plus: copy a summary, export the full report as JSON, dark and light themes, English and Turkish.
 
 PRIVATE BY DESIGN
-The extension only runs when you click it, and only on that tab. It uses just two permissions (activeTab and scripting), has no background script, no analytics and no remote code. The only network requests are two same-origin requests to the site you are inspecting (robots.txt and the page itself, to read the HTTP status and headers). Nothing is sent to Doruva or anyone else.
+The extension only runs when you click it, and only on that tab. It uses just two permissions (activeTab and scripting), has no background script, no analytics and no remote code. The only network requests are three same-origin requests to the site you are inspecting (robots.txt, llms.txt and the page itself, to read the HTTP status and headers). Nothing is sent to Doruva or anyone else.
 
 FREE AND OPEN SOURCE
 Made by Doruva, the team behind the free Doruva SEO plugin for WordPress. Licensed under GPL-2.0-or-later.
@@ -68,7 +69,7 @@ Show an SEO report for the page in the current tab (meta tags, headings, structu
 Gives the extension temporary access to the current tab only after the user clicks the toolbar button, so it can read that page's HTML to build the SEO report. No other tab is ever accessed and nothing runs without a click.
 
 **scripting**
-Used with activeTab to run the inspection function (src/collector.js) in the current tab once per click. The function reads the DOM and returns plain JSON to the popup. It also requests the site's own robots.txt and the page URL (same origin) to report crawl rules, the HTTP status and the X-Robots-Tag header.
+Used with activeTab to run the inspection function (src/collector.js) in the current tab once per click. The function reads the DOM and returns plain JSON to the popup. It also requests the site's own robots.txt, llms.txt and the page URL (same origin) to report crawl rules, AI visibility, the HTTP status and the X-Robots-Tag header.
 
 **Host permissions**
 None requested.

@@ -1,0 +1,8 @@
+# Fixture site
+
+> A small site used by the Doruva SEO Inspector tests.
+
+## Pages
+
+- [Good page]({{ORIGIN}}/good.html): a page without problems
+- [Lab]({{ORIGIN}}/lab.html)

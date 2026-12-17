@@ -4,13 +4,13 @@
 
 <p align="center">Inspect the meta tags, headings, structured data, social tags, links, images and indexability of any web page in one click. Free, open source and private.</p>
 
-<p align="center"><img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0e7a57?style=flat-square"> <img alt="Chrome 110+" src="https://img.shields.io/badge/Chrome-110%2B-4285f4?style=flat-square"> <img alt="Firefox 140+" src="https://img.shields.io/badge/Firefox-140%2B-ff7139?style=flat-square"> <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-555?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
+<p align="center"><img alt="version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-0e7a57?style=flat-square"> <img alt="Chrome 110+" src="https://img.shields.io/badge/Chrome-110%2B-4285f4?style=flat-square"> <img alt="Firefox 140+" src="https://img.shields.io/badge/Firefox-140%2B-ff7139?style=flat-square"> <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-555?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
 
 <p align="center">Chrome Web Store (coming soon) · Firefox Add-ons (coming soon) · Made by <a href="https://doruva.com">Doruva</a></p>
 
 ## Features
 
-Click the toolbar button on any page. The extension reads the page once, makes two small same-origin requests and shows the results in seven tabs.
+Click the toolbar button on any page. The extension reads the page once, makes three small same-origin requests and shows the results in seven tabs.
 
 **Overview**
 * Indexability verdict at the top: *Indexable* or *Not indexable*, with the reasons.
@@ -38,6 +38,7 @@ Click the toolbar button on any page. The extension reads the page once, makes t
 * The `X-Robots-Tag` header, read with a same-origin request.
 * Canonical analysis and hreflang alternates (x-default, self reference, invalid or duplicate codes).
 * `robots.txt`, fetched from the same origin and matched against the current path for `User-agent: *` and Googlebot, with longest-match Allow/Disallow precedence and `*` and `$` wildcards (RFC 9309).
+* **AI visibility**: robots.txt access for AI search crawlers (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot…) and AI training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot…), the site's `llms.txt`, the Organization/Person `sameAs` profiles and `nosnippet` / `max-snippet:0`.
 * The final verdict.
 
 **Also**: copy a text summary, export the full report as JSON, light and dark themes that follow the system, English and Turkish (switchable in the popup settings). Lists are capped so very large pages stay fast; collection usually takes a few milliseconds.
@@ -74,7 +75,7 @@ The demo pages in the screenshots are test fixtures from `tests/fixtures/`, serv
 
 **Temporary add-on (Firefox)**
 
-1. Run `python build.py` and unzip `dist/doruva-seo-inspector-firefox-1.0.0.zip`, or use the zip directly.
+1. Run `python build.py` and unzip `dist/doruva-seo-inspector-firefox-1.1.0.zip`, or use the zip directly.
 2. Open `about:debugging#/runtime/this-firefox` and click *Load Temporary Add-on…*.
 3. Select the `manifest.json` from the unzipped folder (or the zip).
 
@@ -82,7 +83,7 @@ The repository's own `manifest.json` is the Chrome variant; Firefox needs the va
 
 ## Privacy
 
-The extension has no servers, no analytics and no remote code. It asks only for `activeTab` and `scripting`, so it can read a page only when you click its button, and only that tab. When you do, it sends two requests to the site you are looking at (its `robots.txt` and the page URL, to read the status and `X-Robots-Tag`), from inside that page. Nothing is sent anywhere else. See [PRIVACY.md](PRIVACY.md).
+The extension has no servers, no analytics and no remote code. It asks only for `activeTab` and `scripting`, so it can read a page only when you click its button, and only that tab. When you do, it sends three requests to the site you are looking at (its `robots.txt`, its `llms.txt` and the page URL, to read the status and `X-Robots-Tag`), from inside that page. Nothing is sent anywhere else. See [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
@@ -107,7 +108,7 @@ tools/                 icon, screenshot and store image generators
 Requirements for the scripts: Python 3.9+, Pillow, `websocket-client` and Google Chrome.
 
 ```sh
-python build.py              # validate and write dist/*-chrome-1.0.0.zip and dist/*-firefox-1.0.0.zip
+python build.py              # validate and write dist/*-chrome-1.1.0.zip and dist/*-firefox-1.1.0.zip
 python build.py --check      # validate only
 python tests/run.py          # full test suite (add --offline to skip public sites)
 python tests/firefox.py      # end-to-end check of the Firefox zip in headless Firefox (needs selenium)

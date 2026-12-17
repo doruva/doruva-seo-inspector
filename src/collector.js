@@ -6,8 +6,8 @@
  * function source, so it must stay self-contained: no imports and no
  * references to anything outside its own body.
  *
- * It reads the DOM once, makes at most two same-origin requests (robots.txt
- * and the current URL) and returns plain JSON. Interpretation of the data
+ * It reads the DOM once, makes at most three same-origin requests (robots.txt,
+ * llms.txt and the current URL) and returns plain JSON. Interpretation of the data
  * (checks, robots.txt matching, schema validation) happens in analyze.js.
  */
 
@@ -379,7 +379,27 @@ export async function collectPage(options) {
     report.robotsTxt = r;
   })();
 
-  await Promise.all([headReq, robotsReq]);
+  const llmsUrl = loc.origin + '/llms.txt';
+  const llmsReq = (async () => {
+    const r = { url: llmsUrl, status: null, text: null, error: null, contentType: null };
+    try {
+      const res = await timed(llmsUrl, { method: 'GET', redirect: 'follow' });
+      r.status = res.status;
+      r.contentType = res.headers.get('content-type');
+      if (res.ok) {
+        const text = await res.text();
+        r.size = text.length;
+        r.text = text.slice(0, 60000);
+      } else {
+        try { res.body && res.body.cancel(); } catch (e) { /* ignore */ }
+      }
+    } catch (e) {
+      r.error = String(e && e.name === 'AbortError' ? 'timeout' : (e && e.message) || e);
+    }
+    report.llmsTxt = r;
+  })();
+
+  await Promise.all([headReq, robotsReq, llmsReq]);
   report.timing.networkMs = Math.round(performance.now() - t1);
   return report;
 }

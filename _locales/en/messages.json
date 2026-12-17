@@ -748,7 +748,7 @@
     "message": "No hreflang alternates."
   },
   "network_note": {
-    "message": "robots.txt and the response headers are read with same-origin requests from the page itself. Nothing is sent anywhere else."
+    "message": "robots.txt, llms.txt and the response headers are read with same-origin requests from the page itself. Nothing is sent anywhere else."
   },
   "toast_copied": {
     "message": "Report copied"
@@ -758,5 +758,65 @@
   },
   "toast_exported": {
     "message": "JSON exported"
+  },
+  "ai_title": {
+    "message": "AI visibility"
+  },
+  "ai_intro": {
+    "message": "Can ChatGPT, Claude, Perplexity and other AI assistants read and cite this site?"
+  },
+  "ai_answer_crawlers": {
+    "message": "AI search crawlers"
+  },
+  "ai_training_crawlers": {
+    "message": "AI training crawlers"
+  },
+  "ai_allowed_all": {
+    "message": "All allowed"
+  },
+  "ai_blocked_n": {
+    "message": "{1} blocked"
+  },
+  "ai_llms": {
+    "message": "llms.txt"
+  },
+  "ai_llms_found": {
+    "message": "Found: {1} links"
+  },
+  "ai_llms_none": {
+    "message": "Not found"
+  },
+  "ai_entity": {
+    "message": "Entity profiles (sameAs)"
+  },
+  "ai_search_blocked": {
+    "message": "robots.txt blocks AI search crawlers: {1}. Pages cannot be shown or cited in AI answers."
+  },
+  "ai_training_only_blocked": {
+    "message": "AI training crawlers are blocked, AI search crawlers are allowed."
+  },
+  "ai_all_allowed": {
+    "message": "robots.txt allows AI search and training crawlers."
+  },
+  "ai_snippets_blocked": {
+    "message": "noindex, nosnippet or max-snippet:0 keeps this page's text out of AI answers."
+  },
+  "ai_llms_ok": {
+    "message": "llms.txt is present and links to {1} pages."
+  },
+  "ai_llms_format": {
+    "message": "llms.txt exists but should start with a '# Title' line."
+  },
+  "ai_llms_missing": {
+    "message": "No llms.txt: a short Markdown overview at /llms.txt helps AI assistants understand the site."
+  },
+  "ai_entity_ok": {
+    "message": "The Organization/Person entity lists {1} official profiles (sameAs)."
+  },
+  "ai_entity_few": {
+    "message": "The Organization/Person entity lists fewer than two profiles (sameAs)."
+  },
+  "ai_entity_missing": {
+    "message": "No Organization or Person entity in the structured data."
   }
 }

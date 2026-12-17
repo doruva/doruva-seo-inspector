@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+- AI visibility card on the Indexing tab: robots.txt access for AI search/answer crawlers (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, MistralAI-User) and AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider, cohere-training-data-crawler, Amazonbot); the site's `/llms.txt` (title, sections, link count, HTML soft-404 detection); the Organization/Person entity's `sameAs` profiles; and `noindex` / `nosnippet` / `max-snippet:0`, which keep text out of AI answers.
+
+### Changed
+- The inspection now makes three same-origin requests instead of two: `/llms.txt` was added. Nothing is sent anywhere else.
+
 ## [1.0.0] - 2026-12-03
 
 First public release.

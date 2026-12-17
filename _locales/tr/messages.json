@@ -744,7 +744,7 @@
     "message": "hreflang alternatifi yok."
   },
   "network_note": {
-    "message": "robots.txt ve yanıt başlıkları, sayfanın kendisinden aynı kaynaklı isteklerle okunur. Başka hiçbir yere veri gönderilmez."
+    "message": "robots.txt, llms.txt ve yanıt başlıkları, sayfanın kendisinden aynı kaynaklı isteklerle okunur. Başka hiçbir yere veri gönderilmez."
   },
   "toast_copied": {
     "message": "Rapor kopyalandı"
@@ -754,5 +754,65 @@
   },
   "toast_exported": {
     "message": "JSON dışa aktarıldı"
+  },
+  "ai_title": {
+    "message": "Yapay zekâ görünürlüğü"
+  },
+  "ai_intro": {
+    "message": "ChatGPT, Claude, Perplexity ve diğer yapay zekâ asistanları bu siteyi okuyup kaynak gösterebilir mi?"
+  },
+  "ai_answer_crawlers": {
+    "message": "Yapay zekâ arama botları"
+  },
+  "ai_training_crawlers": {
+    "message": "Yapay zekâ eğitim botları"
+  },
+  "ai_allowed_all": {
+    "message": "Hepsine izin var"
+  },
+  "ai_blocked_n": {
+    "message": "{1} engelli"
+  },
+  "ai_llms": {
+    "message": "llms.txt"
+  },
+  "ai_llms_found": {
+    "message": "Var: {1} bağlantı"
+  },
+  "ai_llms_none": {
+    "message": "Yok"
+  },
+  "ai_entity": {
+    "message": "Varlık profilleri (sameAs)"
+  },
+  "ai_search_blocked": {
+    "message": "robots.txt yapay zekâ arama botlarını engelliyor: {1}. Sayfalar yapay zekâ yanıtlarında gösterilemez ve kaynak olarak verilemez."
+  },
+  "ai_training_only_blocked": {
+    "message": "Yapay zekâ eğitim botları engelli, yapay zekâ arama botlarına izin var."
+  },
+  "ai_all_allowed": {
+    "message": "robots.txt yapay zekâ arama ve eğitim botlarına izin veriyor."
+  },
+  "ai_snippets_blocked": {
+    "message": "noindex, nosnippet veya max-snippet:0 bu sayfanın metnini yapay zekâ yanıtlarının dışında tutuyor."
+  },
+  "ai_llms_ok": {
+    "message": "llms.txt var ve {1} sayfaya bağlantı veriyor."
+  },
+  "ai_llms_format": {
+    "message": "llms.txt var ama '# Başlık' satırıyla başlamalı."
+  },
+  "ai_llms_missing": {
+    "message": "llms.txt yok: /llms.txt adresindeki kısa bir Markdown özeti, yapay zekâ asistanlarının siteyi anlamasına yardım eder."
+  },
+  "ai_entity_ok": {
+    "message": "Kuruluş/Kişi varlığı {1} resmî profil listeliyor (sameAs)."
+  },
+  "ai_entity_few": {
+    "message": "Kuruluş/Kişi varlığı ikiden az profil listeliyor (sameAs)."
+  },
+  "ai_entity_missing": {
+    "message": "Yapılandırılmış veride Kuruluş veya Kişi varlığı yok."
   }
 }

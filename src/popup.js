@@ -532,6 +532,19 @@ function renderIndexability() {
     invalid: t('canonical_invalid_long'),
   }[a.canonical.status];
 
+  const ai = a.ai;
+  const aiCount = (blocked) => (blocked.length ? badge(t('ai_blocked_n', [fmt(blocked.length)]), 'error') : badge(t('ai_allowed_all'), 'ok'));
+  const aiKnown = ai.crawlers.state === 'ok' || ai.crawlers.state === 'missing';
+  const aiCard = card(t('ai_title'),
+    h('p', { class: 'muted small', text: t('ai_intro') }),
+    aiKnown ? kv(t('ai_answer_crawlers'), aiCount(ai.crawlers.blockedAnswer)) : null,
+    aiKnown ? kv(t('ai_training_crawlers'), aiCount(ai.crawlers.blockedTraining)) : null,
+    kv(t('ai_llms'), ai.llms.state === 'ok'
+      ? h('span', null, badge(t('ai_llms_found', [fmt(ai.llms.links)]), ai.llms.problem ? 'warning' : 'ok'), ' ', extLink(ai.llms.url, 'llms.txt'))
+      : badge(t('ai_llms_none'), 'neutral')),
+    kv(t('ai_entity'), badge(fmt(ai.sameAs), ai.sameAs >= 2 ? 'ok' : 'warning')),
+    issueList(ai.findings, { passedOpen: true }));
+
   const hl = a.hreflang.items;
   const hreflangCard = card(t('hreflang_title', [fmt(hl.length)]),
     hl.length ? h('div', { class: 'tags' }, hl.slice(0, 200).map((x) => h('div', { class: 'tag-row' },
@@ -553,6 +566,7 @@ function renderIndexability() {
       h('p', { text: canonicalText }),
       a.canonical.list.map((c) => h('div', { class: 'mono break small', text: c.href || c.raw || '' }))),
     robotsCard,
+    aiCard,
     hreflangCard,
     h('p', { class: 'muted small', text: t('network_note') }),
   ];

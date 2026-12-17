@@ -49,12 +49,13 @@ GÖRSELLER
 DİZİNLEME
 • meta robots, meta googlebot ve X-Robots-Tag başlığı
 • Tüm tarayıcılar ve Googlebot için mevcut URL’ye göre robots.txt denetimi; doğru en uzun eşleşme kuralı, * ve $ joker karakterleri
+• Yapay zekâ görünürlüğü: yapay zekâ arama ve eğitim botlarının erişimi, llms.txt ve varlık profilleri (sameAs)
 • hreflang alternatifleri ve kanonik analizi
 
 Ayrıca: özeti kopyalama, raporun tamamını JSON olarak dışa aktarma, koyu ve açık tema, Türkçe ve İngilizce arayüz.
 
 GİZLİLİK ÖNCELİKLİ
-Eklenti yalnızca siz tıkladığınızda ve yalnızca o sekmede çalışır. Sadece iki izin kullanır (activeTab ve scripting); arka plan betiği, analitik ya da uzaktan kod yoktur. Tek ağ istekleri, incelediğiniz siteye yapılan iki aynı kaynaklı istektir (robots.txt ve HTTP durum kodu ile başlıkları okumak için sayfanın kendisi). Doruva’ya ya da başka birine hiçbir veri gönderilmez.
+Eklenti yalnızca siz tıkladığınızda ve yalnızca o sekmede çalışır. Sadece iki izin kullanır (activeTab ve scripting); arka plan betiği, analitik ya da uzaktan kod yoktur. Tek ağ istekleri, incelediğiniz siteye yapılan üç aynı kaynaklı istektir (robots.txt, llms.txt ve HTTP durum kodu ile başlıkları okumak için sayfanın kendisi). Doruva’ya ya da başka birine hiçbir veri gönderilmez.
 
 ÜCRETSİZ VE AÇIK KAYNAK
 WordPress için ücretsiz Doruva SEO eklentisinin ekibi Doruva tarafından geliştirildi. GPL-2.0-or-later lisansıyla dağıtılır.
@@ -68,7 +69,7 @@ Kullanıcı araç çubuğu düğmesine tıkladığında, geçerli sekmedeki sayf
 Eklentiye yalnızca kullanıcı araç çubuğu düğmesine tıkladıktan sonra, yalnızca geçerli sekme için geçici erişim verir; böylece SEO raporu için o sayfanın HTML’i okunabilir. Başka hiçbir sekmeye erişilmez ve tıklama olmadan hiçbir şey çalışmaz.
 
 **scripting**
-activeTab ile birlikte, her tıklamada inceleme fonksiyonunu (src/collector.js) geçerli sekmede bir kez çalıştırmak için kullanılır. Fonksiyon DOM’u okur ve açılır pencereye düz JSON döndürür. Ayrıca tarama kurallarını, HTTP durum kodunu ve X-Robots-Tag başlığını göstermek için sitenin kendi robots.txt dosyasını ve sayfa URL’sini (aynı kaynak) ister.
+activeTab ile birlikte, her tıklamada inceleme fonksiyonunu (src/collector.js) geçerli sekmede bir kez çalıştırmak için kullanılır. Fonksiyon DOM’u okur ve açılır pencereye düz JSON döndürür. Ayrıca tarama kurallarını, yapay zekâ görünürlüğünü, HTTP durum kodunu ve X-Robots-Tag başlığını göstermek için sitenin kendi robots.txt ve llms.txt dosyalarını ve sayfa URL’sini (aynı kaynak) ister.
 
 **Ana makine izinleri**
 İstenmiyor.

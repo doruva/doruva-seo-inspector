@@ -183,6 +183,28 @@ def test_robots(lab):
     R.check('value directives are not taken as user agents', d[1]['all'] == ['max-snippet:20', 'noindex'], d[1])
     R.check('several agents in one header', d[2]['byAgent'].get('googlebot') == ['none'] and d[2]['byAgent'].get('bingbot') == ['noarchive'], d[2])
 
+    ai = lab.evaluate('''(async () => {
+      const r = await import(location.origin + '/__ext/src/robots.js');
+      const a = await import(location.origin + '/__ext/src/analyze.js');
+      const training = 'User-agent: *\\nAllow: /\\n\\n' + r.AI_TRAINING_BOTS.map((b) => 'User-agent: ' + b).join('\\n') + '\\nDisallow: /\\n';
+      return {
+        open: r.checkAiCrawlers({status: 200, text: 'User-agent: *\\nDisallow: /private/\\n'}, '/'),
+        training: r.checkAiCrawlers({status: 200, text: training}, '/'),
+        claude: r.checkAiCrawlers({status: 200, text: 'User-agent: Claude\\nDisallow: /\\n'}, '/'),
+        r404: r.checkAiCrawlers({status: 404, text: ''}, '/'),
+        llms: a.analyzeLlms({status: 200, url: 'https://x.test/llms.txt', text: '# X\\n\\n> Sum\\n\\n## Pages\\n\\n- [A](https://x.test/a): a\\n- [B](https://x.test/b)\\n'}),
+        soft404: a.analyzeLlms({status: 200, url: 'https://x.test/llms.txt', text: '<!doctype html><p>404</p>'}),
+        none: a.analyzeLlms({status: 404, url: 'https://x.test/llms.txt', text: null}),
+      };
+    })()''')
+    R.check('AI crawlers: nothing blocked by a * group', not ai['open']['blockedAnswer'] and not ai['open']['blockedTraining'], ai['open'])
+    R.check('AI crawlers: training blocked, answer allowed', len(ai['training']['blockedTraining']) == 9 and not ai['training']['blockedAnswer'], ai['training'])
+    R.check('AI crawlers: Claude-User / Claude-SearchBot obey a "Claude" group', {'Claude-SearchBot', 'Claude-User'} <= set(ai['claude']['blockedAnswer']), ai['claude'])
+    R.check('AI crawlers: 404 robots.txt allows all', ai['r404']['state'] == 'missing' and not ai['r404']['blockedAnswer'])
+    R.check('llms.txt parsed: title, 2 links, 1 section', ai['llms']['state'] == 'ok' and ai['llms']['title'] == 'X' and ai['llms']['links'] == 2 and ai['llms']['sections'] == 1 and not ai['llms']['problem'], ai['llms'])
+    R.check('llms.txt HTML soft-404 is not an llms.txt', ai['soft404']['state'] == 'missing' and ai['soft404']['problem'] == 'html', ai['soft404'])
+    R.check('llms.txt 404 = missing', ai['none']['state'] == 'missing', ai['none'])
+
 
 def test_fixtures(browser, server, lab):
     R.start('Fixture pages')
@@ -215,6 +237,7 @@ def test_fixtures(browser, server, lab):
         R.check('good: images (4, no missing alt, 2 lazy)', I['total'] == 4 and I['missingAlt'] == 0 and I['lazy'] == 2 and I['missingDims'] == 0, {k: I[k] for k in ('total', 'missingAlt', 'lazy', 'missingDims')})
         R.check('good: intrinsic sizes read', any(i['naturalWidth'] == 1200 for i in I['items']))
         R.check('good: robots.txt allows Googlebot, sitemap found', a['robotsTxt']['state'] == 'ok' and all(x['allowed'] for x in a['robotsTxt']['agents']) and len(a['robotsTxt']['sitemaps']) == 1)
+        R.check('good: llms.txt found with 2 links', a['ai']['llms']['state'] == 'ok' and a['ai']['llms']['links'] == 2, a['ai']['llms'])
         R.check('good: no errors in summary', a['summary']['errors'] == 0, [i for i in a['issues'] if i['level'] == 'error'])
         print('       summary: %s' % a['summary'])
 

@@ -69,7 +69,7 @@ def used_keys(root):
         text = _read(os.path.join(src, name))
         keys.update(re.findall(r"\bt\(\s*'([a-zA-Z0-9_]+)'", text))
         # Keys returned as data from analyze.js / robots.js.
-        keys.update(re.findall(r"'((?:issue|reason|note|schema|state|canonical|robots|toast|social|images|links|heading|headings|label|value|title|desc)_[a-z][a-z0-9_]*)'", text))
+        keys.update(re.findall(r"'((?:issue|reason|note|schema|state|canonical|robots|toast|social|images|links|heading|headings|label|value|title|desc|ai)_[a-z][a-z0-9_]*)'", text))
     html = _read(os.path.join(root, 'popup.html'))
     keys.update(re.findall(r'data-i18n(?:-title)?="([a-zA-Z0-9_]+)"', html))
     for prefix, suffixes in DYNAMIC_KEYS.items():

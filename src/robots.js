@@ -207,3 +207,34 @@ export function checkRobots(fetchResult, path) {
   }
   return out;
 }
+
+// AI crawlers, the same lists as the Doruva SEO WordPress plugin. Answer
+// crawlers fetch pages to answer a user or show them in AI search (usually
+// with a link); training crawlers collect content for model training.
+export const AI_ANSWER_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'MistralAI-User'];
+export const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot'];
+
+export function checkAiCrawlers(fetchResult, path) {
+  const out = { state: 'unknown', answer: [], training: [], blockedAnswer: [], blockedTraining: [] };
+  if (!fetchResult || fetchResult.skipped) {
+    out.state = 'skipped';
+    return out;
+  }
+  if (fetchResult.error || fetchResult.status == null) {
+    out.state = 'error';
+    return out;
+  }
+  const st = fetchResult.status;
+  const parsed = st >= 200 && st < 300 ? parseRobots(fetchResult.text || '') : null;
+  out.state = parsed ? 'ok' : (st >= 500 ? 'server-error' : 'missing');
+  const verdict = (bot) => {
+    if (!parsed) return { agent: bot, allowed: st < 500, token: null };
+    const { token, rules } = rulesFor(parsed, bot);
+    return { agent: bot, allowed: evaluate(rules, path).allowed, token };
+  };
+  out.answer = AI_ANSWER_BOTS.map(verdict);
+  out.training = AI_TRAINING_BOTS.map(verdict);
+  out.blockedAnswer = out.answer.filter((v) => !v.allowed).map((v) => v.agent);
+  out.blockedTraining = out.training.filter((v) => !v.allowed).map((v) => v.agent);
+  return out;
+}

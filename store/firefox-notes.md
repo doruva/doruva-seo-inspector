@@ -1,6 +1,6 @@
 # Notes for Firefox Add-ons (AMO) reviewers
 
-**Add-on:** Doruva SEO Inspector 1.0.0
+**Add-on:** Doruva SEO Inspector 1.1.0
 **Add-on ID:** `seo-inspector@doruva.com`
 **License:** GPL-2.0-or-later
 
@@ -10,7 +10,7 @@ The submitted package contains the original, human-readable source. Nothing is m
 
 `build.py` only zips the files and writes a Firefox variant of `manifest.json` (adds `browser_specific_settings.gecko` and removes the Chrome-only `minimum_chrome_version`). No third-party libraries are included.
 
-To reproduce the package: `python build.py` (Python 3.9+ and Pillow, used only to validate icon sizes). Output: `dist/doruva-seo-inspector-firefox-1.0.0.zip`.
+To reproduce the package: `python build.py` (Python 3.9+ and Pillow, used only to validate icon sizes). Output: `dist/doruva-seo-inspector-firefox-1.1.0.zip`.
 
 ## What the add-on does
 

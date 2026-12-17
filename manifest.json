@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "SEO Inspector",
   "description": "__MSG_extDescription__",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Doruva",
   "homepage_url": "https://doruva.com",
   "default_locale": "en",
